@@ -4,19 +4,25 @@ pygame.init()
 
 # 1. Fenster
 resolution = (1024, 768)
-screen = pygame.display.set_mode(resolution)
+screen = pygame.display.set_mode(resolution) #parameter 
 
 #player
-player = pygame.Rect(20, 20, 100, 100)
+player = pygame.Rect(0, 0, 100, 100)
 
 
 # 2. Game loop
-while True:
+running = True
+while running:
 
     # 3. Event Handler
     events = pygame.event.get()
     for event in events:
-        if event.type == 256:
-            exit()
-    # 4. Frame zeichnen (rendern)
+        if event.type == pygame.QUIT:
+            running = False
     
+    # Rendering
+    screen.fill((0, 0, 0))
+    pygame.draw.rect(screen, (255, 150, 0), player)
+    pygame.display.flip()
+    
+pygame.quit()
