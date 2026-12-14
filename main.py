@@ -3,12 +3,13 @@ import pygame
 pygame.init() 
 
 # 1. Fenster
-resolution = (1024, 768)
+resolution = WIDTH, HEIGHT = (1024, 768)
 screen = pygame.display.set_mode(resolution) #parameter 
 
 #player
-player = pygame.Rect(0, 0, 100, 100)
-
+w, h = 100, 100
+x, y = (WIDTH - w) // 2, (HEIGHT - h) // 2
+player = pygame.Rect(x, y, w, h)
 
 # 2. Game loop
 running = True
@@ -24,5 +25,6 @@ while running:
     screen.fill((0, 0, 0))
     pygame.draw.rect(screen, (255, 150, 0), player)
     pygame.display.flip()
-    
+
 pygame.quit()
+#ausführen python .\main.py
